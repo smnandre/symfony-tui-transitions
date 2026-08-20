@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["*"]
+  pull_request:
+    branches: ["*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cs:
+    uses: smnandre/.github/.github/workflows/CS.yml@main
+    with:
+      php-version: '8.4'
+
+  sa:
+    uses: smnandre/.github/.github/workflows/SA.yml@main
+    with:
+      php-version: '8.4'
+
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5']
+    uses: smnandre/.github/.github/workflows/tests.yml@main
+    with:
+      php-version: ${{ matrix.php }}

@@ -1,0 +1,72 @@
+{
+    "name": "smnandre/symfony-tui-transitions",
+    "description": "Cinematic transitions between screens or individual widgets for Symfony TUI",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "symfony",
+        "symfony-cli",
+        "symfony-tui",
+        "tui",
+        "terminal",
+        "screen-transition",
+        "widget-transition",
+        "transition",
+        "animation",
+        "easing",
+        "cli"
+    ],
+    "authors": [
+        {
+            "name": "Simon André",
+            "email": "smn.andre@gmail.com",
+            "homepage": "https://smnandre.dev"
+        }
+    ],
+    "homepage": "https://github.com/smnandre/symfony-tui-transitions",
+    "support": {
+        "issues": "https://github.com/smnandre/symfony-tui-transitions/issues",
+        "source": "https://github.com/smnandre/symfony-tui-transitions"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/smnandre"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "symfony/tui": "^8.2"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.94",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "SimonAndre\\Tui\\Transitions\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SimonAndre\\Tui\\Transitions\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "cs": "vendor/bin/php-cs-fixer fix --dry-run --diff --sequential",
+        "cs:fix": "vendor/bin/php-cs-fixer fix --sequential",
+        "qa": [
+            "@cs",
+            "@sa",
+            "@test"
+        ],
+        "sa": "vendor/bin/phpstan analyse --memory-limit=-1",
+        "test": "vendor/bin/phpunit"
+    }
+}
